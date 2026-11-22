@@ -1,0 +1,43 @@
+modLoader = "javafml"
+loaderVersion = "${loader_version_range}"
+license = "${mod_license}"
+
+[[mods]]
+modId = "${mod_id}"
+version = "${mod_version}"
+displayName = "${mod_name}"
+authors = "${mod_authors}"
+description = '''Server-side NBT guard for Jaden's Nether Expansion 2.4.1.
+
+Jaden's Nether Expansion 2.4.1 creates gargoyle-converted PossessedMob entities with a null
+PossessionOf value, then writes that value with CompoundTag.putString. Minecraft 1.21.1 rejects
+null StringTag values and crashes while saving the entity. This companion omits only that null
+field, records a namespaced marker, and restores the null value when the entity is loaded.
+Non-null possession values and all other entity data are passed through unchanged.
+
+This is a server-side compatibility patch. It does not patch Time Vortex or change entity AI.'''
+displayTest = "IGNORE_ALL_VERSION"
+
+[[dependencies.netherexpnullfix]]
+modId = "neoforge"
+type = "required"
+versionRange = "${neo_version_range}"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.netherexpnullfix]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1,1.21.2)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.netherexpnullfix]]
+modId = "netherexp"
+type = "required"
+versionRange = "[${netherexp_version},2.4.2)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[mixins]]
+config = "${mod_id}.mixins.json"

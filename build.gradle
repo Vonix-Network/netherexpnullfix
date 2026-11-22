@@ -1,0 +1,98 @@
+plugins {
+    id 'java'
+    id 'net.neoforged.moddev' version '2.0.148'
+}
+
+version = "${minecraft_version}-${mod_version}"
+group = mod_group_id
+
+base {
+    archivesName = mod_id
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+def netherExpJar = file(project.findProperty('netherexp_jar'))
+if (!netherExpJar.isFile()) {
+    throw new GradleException("Pinned Jaden's Nether Expansion jar is missing: ${netherExpJar}")
+}
+
+neoForge {
+    version = project.neo_version
+
+    validateAccessTransformers = true
+
+    runs {
+        server {
+            server()
+            programArgument '--nogui'
+            gameDirectory = project.file('run-server')
+            if (project.hasProperty('selftest')) {
+                jvmArgument '-Dnetherexpnullfix.selftest=true'
+            }
+        }
+    }
+
+    mods {
+        "${mod_id}" {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+dependencies {
+    // The patch targets this exact upstream artifact and never bundles it.
+    compileOnly files(netherExpJar)
+    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+}
+
+tasks.register('verifyNetherExpPin') {
+    doLast {
+        if (netherExpJar.name != "Jadens-Nether-Expansion-2.4.1.jar") {
+            throw new GradleException("Refusing to build against an unrecognised Nether Expansion jar: ${netherExpJar.name}")
+        }
+        logger.lifecycle("Jaden's Nether Expansion pin OK: ${netherExpJar} (${netherExpJar.length()} bytes)")
+    }
+}
+
+tasks.named('compileJava') {
+    dependsOn 'verifyNetherExpPin'
+}
+
+tasks.named('processResources', ProcessResources).configure {
+    var replaceProperties = [
+            minecraft_version    : minecraft_version,
+            neo_version          : neo_version,
+            neo_version_range    : neo_version_range,
+            loader_version_range : loader_version_range,
+            netherexp_version    : netherexp_version,
+            mod_id               : mod_id,
+            mod_name             : mod_name,
+            mod_license          : mod_license,
+            mod_version          : mod_version,
+            mod_authors          : mod_authors,
+            mod_description      : mod_description,
+    ]
+    inputs.properties replaceProperties
+    filesMatching(['META-INF/neoforge.mods.toml', 'pack.mcmeta']) {
+        expand replaceProperties + [project: project]
+    }
+}
+
+tasks.named('jar', Jar).configure {
+    manifest {
+        attributes([
+                'Specification-Title'   : mod_id,
+                'Specification-Vendor'  : mod_authors,
+                'Specification-Version' : '1',
+                'Implementation-Title'  : project.name,
+                'Implementation-Version': project.jar.archiveVersion,
+                'Implementation-Vendor' : mod_authors,
+                'MixinConfigs'          : "${mod_id}.mixins.json",
+        ])
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}

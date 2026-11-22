@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "minVersion": "0.8.5",
+  "package": "network.vonix.netherexpnullfix.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "PossessedMobSaveMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -43,6 +43,8 @@ neoForge {
 dependencies {
     // The patch targets this exact upstream artifact and never bundles it.
     compileOnly files(netherExpJar)
+    // NeoForge 21.1.267 supplies MixinExtras at runtime; compile against the same bundled API.
+    compileOnly 'io.github.llamalad7:mixinextras-neoforge:0.5.5'
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
 }
 

@@ -18,17 +18,24 @@ Time Vortex is the **triggering save path** (`BotiViews.look`), not the owner of
 
 `PossessedMobSaveMixin`:
 
+- wraps JNE's single `PossessionOf` `CompoundTag.putString` call with MixinExtras;
 - omits only a null `PossessionOf` write;
 - writes the namespaced `vonix_null_possession` boolean marker;
-- restores the null possession value after load;
-- passes all non-null possession values and other NBT writes through unchanged.
+- restores the null possession value after load and consumes the marker;
+- preserves an explicitly supplied `PossessionOf` value even if a marker is also present;
+- passes all non-null possession values and other NBT writes through the original operation unchanged.
+
+Using `@WrapOperation` instead of a hard redirect allows other compatible wrappers on the same
+call site to compose. NeoForge 21.1.267 supplies MixinExtras 0.5.5 at runtime; the build compiles
+against that exact bundled API.
 
 This preserves JNE's intended `doExorcism()` behavior for gargoyle-created vessels: a null possession is discarded rather than converted to a skeleton.
 
 ## Compatibility pin
 
 - Minecraft `1.21.1`
-- NeoForge `21.1.267` (loader range `[21.1.230,21.2)`)
+- NeoForge `21.1.267` (loader range `[21.1.267,21.1.268)`)
+- MixinExtras `0.5.5` supplied by NeoForge
 - Jaden's Nether Expansion `2.4.1`
 
 The build refuses an unrecognised JNE jar and the mod declares JNE `2.4.1` as a required dependency.
@@ -52,7 +59,7 @@ JNE 2.4.1 exposes `entitySettings.apparitionsCanPossessGargoyles` / `apparitions
 
 The pinned build was compiled with Java 21 and run in a disposable NeoForge 21.1.267 server containing the exact JNE 2.4.1, Elysium API 2.0.1, and Lodestone 1.8.2 jars. The opt-in runtime gate created a real `netherexp:vessel`, set `PossessionOf` to null, called the real `saveWithoutId` path, loaded it again, and returned:
 
-`PASS: null PossessionOf saves without NPE and restores as null`
+`PASS: null PossessionOf saves without NPE, restores as null, and preserves explicit/non-null values`
 
 Build command:
 

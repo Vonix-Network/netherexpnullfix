@@ -12,6 +12,7 @@ project uses semantic versioning.
 ### Fixed
 
 - Gradle wrapper network timeout raised from 10s to 120s: the default 10s timeout aborts the Gradle distribution download on slow connections, which failed the first v1.0.0 release build.
+Builds no longer require a local server-pack path: the pinned host jar is downloaded from Modrinth and hash-verified when no local jar is provided, so GitHub Actions can build the release. The local jar override still wins when present.
 
 
 ## [1.0.0] - 2026-11-22

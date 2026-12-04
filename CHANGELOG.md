@@ -3,6 +3,13 @@
 All notable changes to this project are documented here. Format follows Keep a Changelog; this
 project uses semantic versioning.
 
+## [Unreleased]
+
+### Added
+
+- Tag-triggered GitHub Actions release workflow (`.github/workflows/release.yml`): builds the jar on JDK 21 and publishes the GitHub release with SHA-256 checksums. No code changes.
+
+
 ## [1.0.0] - 2026-11-22
 
 ### Added

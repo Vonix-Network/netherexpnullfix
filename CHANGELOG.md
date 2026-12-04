@@ -1,0 +1,33 @@
+# Changelog
+
+All notable changes to this project are documented here. Format follows Keep a Changelog; this
+project uses semantic versioning.
+
+## [1.0.0] - 2026-11-22
+
+### Added
+
+- `PossessedMobSaveMixin`: a MixinExtras `@WrapOperation` around Jaden's Nether Expansion 2.4.1's
+  single `PossessionOf` `CompoundTag.putString` call in `PossessedMob.addAdditionalSaveData`.
+  A null possession value is omitted from the entity NBT instead of reaching
+  `StringTag.valueOf(null)`, which crashes the server during "Saving entity NBT".
+- A namespaced `vonix_null_possession` boolean marker written alongside the guarded save and
+  consumed on load, so the null possession is restored exactly as JNE intended.
+- Explicitly supplied non-null `PossessionOf` values are preserved even when a marker is present;
+  all other NBT writes pass through the original operation unchanged.
+
+### Behaviour
+
+- Gargoyle-created `netherexp:vessel` entities save and load without the NPE.
+- JNE's intended `doExorcism()` behaviour for null-possession vessels is preserved: a restored null
+  possession is still discarded on exorcism rather than converted to a skeleton.
+- No entity AI, Time Vortex behaviour, or other NBT field is changed.
+
+### Compatibility
+
+- Minecraft `1.21.1`, NeoForge `21.1.267` (declared `[21.1.267,21.1.268)`), MixinExtras `0.5.5`
+  supplied by NeoForge, Jaden's Nether Expansion `2.4.1` (required dependency).
+- Verification: deterministic runtime gate in a disposable NeoForge 21.1.267 server with the exact
+  JNE 2.4.1, Elysium API 2.0.1, and Lodestone 1.8.2 jars — null `PossessionOf` saves without NPE,
+  restores as null, and preserves explicit/non-null values.
+- Nothing is deployed or published by this release record.

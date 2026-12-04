@@ -49,7 +49,7 @@ The build refuses an unrecognised JNE jar and the mod declares JNE `2.4.1` as a 
 
    `active for Jaden's Nether Expansion 2.4.1: null PossessionOf NBT is guarded`
 
-The patch is safe to install before restarting the world. It repairs the save path for the existing null `netherexp:vessel`; no entity deletion is required. If the server must be recovered without installing the patch, back up first and remove the affected entity at the crash location (`4181.79, 41.62, 3699.56`) with an exact, dimension-scoped command.
+The patch is safe to install before restarting the world. It repairs the save path for the existing null `netherexp:vessel`; no entity deletion is required. If the server must be recovered without installing the patch, back up first and remove the affected entity at the coordinates in the crash report, with an exact, dimension-scoped command.
 
 ## The JNE config flag
 
@@ -61,7 +61,8 @@ The pinned build was compiled with Java 21 and run in a disposable NeoForge 21.1
 
 `PASS: null PossessionOf saves without NPE, restores as null, and preserves explicit/non-null values`
 
-Build command:
+Build command (point `netherexp_jar` in `gradle.properties` at your inspected copy of
+`Jadens-Nether-Expansion-2.4.1.jar`; the build refuses an unrecognised jar):
 
 ```bash
 JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64 \

@@ -7,6 +7,9 @@ project uses semantic versioning.
 
 ### Fixed
 
+- Release artifact version is synchronized with its tag after the superseded `v1.0.3` release
+  accidentally reused the `1.0.2` artifact name.
+
 - NeoForge compatibility now covers the full 21.1.x line with `[21.1.0,21.2)` while building
   against NeoForge `21.1.268`.
 - Jaden's Nether Expansion compatibility now covers stable `2.4.0` and `2.4.1`; the audited

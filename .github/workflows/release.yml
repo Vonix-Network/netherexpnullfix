@@ -21,6 +21,13 @@ jobs:
           distribution: temurin
           java-version: '21'
 
+      - name: Verify tag matches mod version
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="$(sed -n 's/^mod_version=//p' gradle.properties)"
+          test "${GITHUB_REF_NAME}" = "v${version}"
+
       - name: Build
         run: ./gradlew build --no-daemon
 

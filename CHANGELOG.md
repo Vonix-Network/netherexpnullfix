@@ -7,8 +7,8 @@ project uses semantic versioning.
 
 ### Fixed
 
-- NeoForge compatibility now includes `21.1.268` by building against `21.1.268` and declaring
-  the range `[21.1.267,21.1.269)`.
+- NeoForge compatibility now covers the full 21.1.x line with `[21.1.0,21.2)` while building
+  against NeoForge `21.1.268`.
 - Server-only compatibility metadata now uses `IGNORE_SERVER_VERSION`, so clients are not asked
   to install this companion patch.
 

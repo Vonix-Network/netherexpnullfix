@@ -34,7 +34,7 @@ jobs:
             build/libs/*.jar
             build/libs/SHA256SUMS
           body: |
-            Server-side companion fix for Jaden's Nether Expansion 2.4.1 on Minecraft 1.21.1 / NeoForge 21.1.267+.
+            Server-side companion fix for Jaden's Nether Expansion 2.4.1 on Minecraft 1.21.1 / NeoForge 21.1.x.
 
             Stops the "Saving entity NBT" server crash caused by a null PossessionOf value when an Apparition's possess-gargoyle goal saves a possessed mob. Requires Jaden's Nether Expansion 2.4.1 exactly.
 

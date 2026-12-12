@@ -9,6 +9,8 @@ project uses semantic versioning.
 
 - NeoForge compatibility now covers the full 21.1.x line with `[21.1.0,21.2)` while building
   against NeoForge `21.1.268`.
+- Jaden's Nether Expansion compatibility now covers stable `2.4.0` and `2.4.1`; the audited
+  `PossessedMob` save call and `setPossessionOf(String)` descriptor are identical in both jars.
 - Server-only compatibility metadata now uses `IGNORE_SERVER_VERSION`, so clients are not asked
   to install this companion patch.
 

@@ -11,7 +11,7 @@ possessed mobs.
 | **Artifact** | `netherexpnullfix-1.21.1-1.0.2.jar` |
 | **Minecraft** | 1.21.1 |
 | **Loader** | NeoForge 21.1.x |
-| **Host mod** | Jaden's Nether Expansion 2.4.1 (required dependency, never bundled) |
+| **Host mod** | Jaden's Nether Expansion 2.4.0–2.4.1 (required dependency, never bundled) |
 | **Side** | Server-side — clients never need this jar |
 | **License** | LGPL-3.0-or-later |
 
@@ -63,7 +63,7 @@ code does not read that value before registering or using gargoyle goals. Settin
 4. Start the server and verify the log contains:
 
    ```
-   active for Jaden's Nether Expansion 2.4.1: null PossessionOf NBT is guarded
+   active for Jaden's Nether Expansion 2.4.0-2.4.1: null PossessionOf NBT is guarded
    ```
 
 The patch is safe to install before restarting the world. It repairs the save path for the
@@ -88,13 +88,14 @@ PASS: null PossessionOf saves without NPE, restores as null, and preserves expli
 - NeoForge `21.1.268` (loader range `[21.1.0,21.2)`; supports the NeoForge 21.1.x line)
 - MixinExtras `0.5.5`, supplied by NeoForge at runtime; the build compiles against that exact
   bundled API
-- Jaden's Nether Expansion `2.4.1` — declared as a required dependency; the build refuses an
-  unrecognised JNE jar
+- Jaden's Nether Expansion `2.4.0–2.4.1` — declared as a required dependency; the build refuses
+  an unrecognised JNE jar
 
 ## Build
 
 Point `netherexp_jar` in `gradle.properties` at your inspected copy of
-`Jadens-Nether-Expansion-2.4.1.jar` (the build refuses an unrecognised jar):
+`Jadens-Nether-Expansion-2.4.0.jar` or `Jadens-Nether-Expansion-2.4.1.jar` (the build refuses
+an unrecognised jar):
 
 ```bash
 JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64 \

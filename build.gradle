@@ -12,13 +12,18 @@ base {
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
-// Pinned host jar: Jaden's Nether Expansion 2.4.1, the exact file the fix was built and verified against.
+// Pinned host jar: Jaden's Nether Expansion 2.4.1, with the 2.4.0 target audited for the same
+// PossessedMob save call and setPossessionOf(String) descriptor.
 // Local override first (gradle.properties `netherexp_jar`, e.g. a server-pack copy); otherwise the jar
 // is downloaded from Modrinth into build/host-mods and SHA-512-verified, so clean checkouts (CI included)
 // can build without a local server pack. The host jar is compileOnly only — never bundled.
 def hostJarName = 'Jadens-Nether-Expansion-2.4.1.jar'
 def hostJarUrl = 'https://cdn.modrinth.com/data/v3UlehfS/versions/NactTrv2/Jadens-Nether-Expansion-2.4.1.jar'
 def hostJarSha512 = '61a88089177a957999c244decd07683559f1d452552c4fc4fd61cafb721bb85c4752558d57777b2cb0e82719b079178c3c6bd67c509b870c7bb279dce9dfb675'
+def supportedHostJarHashes = [
+        'Jadens-Nether-Expansion-2.4.0.jar': 'e8e4b5170346a2dd7b0378a3f6ef15898efcfcf59d41ef61ae25f03492ff9148e7effed6300b711d672ed6774fe44c8017abccd1d1e54c034b4018e47f509bf9',
+        'Jadens-Nether-Expansion-2.4.1.jar': hostJarSha512,
+]
 def hostJarDownload = layout.buildDirectory.file("host-mods/${hostJarName}").get().asFile
 def overrideJar = project.findProperty('netherexp_jar') ? file(project.findProperty('netherexp_jar')) : null
 def netherExpJar = (overrideJar != null && overrideJar.isFile()) ? overrideJar : hostJarDownload
@@ -61,9 +66,9 @@ neoForge {
 }
 
 dependencies {
-    // The patch targets this exact upstream artifact and never bundles it.
+    // The patch targets the audited upstream artifacts and never bundles them.
     compileOnly files(netherExpJar)
-    // NeoForge 21.1.267 supplies MixinExtras at runtime; compile against the same bundled API.
+    // NeoForge 21.1.x supplies MixinExtras 0.5.5; compile against the same bundled API.
     compileOnly 'io.github.llamalad7:mixinextras-neoforge:0.5.5'
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
 }
@@ -74,7 +79,7 @@ tasks.register('verifyNetherExpPin') {
         if (!netherExpJar.isFile()) {
             throw new GradleException("Pinned Jaden's Nether Expansion jar is missing: ${netherExpJar}")
         }
-        if (netherExpJar.name != "Jadens-Nether-Expansion-2.4.1.jar") {
+        if (!supportedHostJarHashes.containsKey(netherExpJar.name)) {
             throw new GradleException("Refusing to build against an unrecognised Nether Expansion jar: ${netherExpJar.name}")
         }
         def digest = java.security.MessageDigest.getInstance('SHA-512')
@@ -86,7 +91,7 @@ tasks.register('verifyNetherExpPin') {
             }
         }
         def hash = digest.digest().collect { String.format('%02x', it) }.join()
-        if (hash != '61a88089177a957999c244decd07683559f1d452552c4fc4fd61cafb721bb85c4752558d57777b2cb0e82719b079178c3c6bd67c509b870c7bb279dce9dfb675') {
+        if (hash != supportedHostJarHashes[netherExpJar.name]) {
             throw new GradleException("Jaden's Nether Expansion pin hash mismatch: ${hash}")
         }
         logger.lifecycle("Jaden's Nether Expansion pin OK: ${netherExpJar} (${netherExpJar.length()} bytes, sha512 ${hash})")

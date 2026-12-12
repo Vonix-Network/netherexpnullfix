@@ -15,7 +15,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * Compatibility patch for Jaden's Nether Expansion 2.4.1.
+ * Compatibility patch for Jaden's Nether Expansion 2.4.0-2.4.1.
  *
  * <p>The actual patch is the server-safe mixin in {@code PossessedMobSaveMixin}. This entrypoint
  * intentionally registers no blocks, items, entities, payloads, commands, or gameplay events in
@@ -30,7 +30,7 @@ public final class NetherExpNullPossessionFix {
     private static final String NULL_POSSESSION_MARKER = "vonix_null_possession";
 
     public NetherExpNullPossessionFix(IEventBus modBus, ModContainer container) {
-        LOGGER.info("[{}] active for Jaden's Nether Expansion 2.4.1: null PossessionOf NBT is guarded", MODID);
+        LOGGER.info("[{}] active for Jaden's Nether Expansion 2.4.0-2.4.1: null PossessionOf NBT is guarded", MODID);
         if (Boolean.getBoolean(SELF_TEST_PROPERTY)) {
             NeoForge.EVENT_BUS.addListener(this::runSelfTest);
             LOGGER.info("[{}] opt-in runtime self-test enabled", MODID);

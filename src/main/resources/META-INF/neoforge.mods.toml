@@ -16,7 +16,7 @@ field, records a namespaced marker, and restores the null value when the entity 
 Non-null possession values and all other entity data are passed through unchanged.
 
 This is a server-side compatibility patch. It does not patch Time Vortex or change entity AI.'''
-displayTest = "IGNORE_ALL_VERSION"
+displayTest = "IGNORE_SERVER_VERSION"
 
 [[dependencies.netherexpnullfix]]
 modId = "neoforge"

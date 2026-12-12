@@ -7,8 +7,8 @@ possessed mobs.
 | | |
 | --- | --- |
 | **Mod id** | `netherexpnullfix` |
-| **Version** | 1.0.0 |
-| **Artifact** | `netherexpnullfix-1.21.1-1.0.0.jar` |
+| **Version** | 1.0.1 |
+| **Artifact** | `netherexpnullfix-1.21.1-1.0.1.jar` |
 | **Minecraft** | 1.21.1 |
 | **Loader** | NeoForge 21.1.267+ |
 | **Host mod** | Jaden's Nether Expansion 2.4.1 (required dependency, never bundled) |
@@ -58,7 +58,7 @@ code does not read that value before registering or using gargoyle goals. Settin
 ## Install
 
 1. Stop the server and make a verified backup of the world and `mods/` directory.
-2. Copy `netherexpnullfix-1.21.1-1.0.0.jar` into the server's `mods/` directory.
+2. Copy `netherexpnullfix-1.21.1-1.0.1.jar` into the server's `mods/` directory.
 3. Keep JNE installed; do not edit or replace the JNE jar.
 4. Start the server and verify the log contains:
 
@@ -85,7 +85,7 @@ PASS: null PossessionOf saves without NPE, restores as null, and preserves expli
 ## Compatibility pin
 
 - Minecraft `1.21.1`
-- NeoForge `21.1.267` (loader range `[21.1.267,21.1.268)`)
+- NeoForge `21.1.268` (loader range `[21.1.267,21.1.269)`; supports 21.1.267 and 21.1.268)
 - MixinExtras `0.5.5`, supplied by NeoForge at runtime; the build compiles against that exact
   bundled API
 - Jaden's Nether Expansion `2.4.1` — declared as a required dependency; the build refuses an

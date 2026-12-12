@@ -5,6 +5,13 @@ project uses semantic versioning.
 
 ## [Unreleased]
 
+### Fixed
+
+- NeoForge compatibility now includes `21.1.268` by building against `21.1.268` and declaring
+  the range `[21.1.267,21.1.269)`.
+- Server-only compatibility metadata now uses `IGNORE_SERVER_VERSION`, so clients are not asked
+  to install this companion patch.
+
 ### Added
 
 - Tag-triggered GitHub Actions release workflow (`.github/workflows/release.yml`): builds the jar on JDK 21 and publishes the GitHub release with SHA-256 checksums. No code changes.
